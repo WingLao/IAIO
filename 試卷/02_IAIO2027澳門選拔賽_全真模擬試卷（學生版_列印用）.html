@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<title>IAIO 2027 澳門選拔賽｜全真模擬試卷（學生版）</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    color: #1c1e21;
+    font-size: 10pt;
+    line-height: 1.5;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    background: #fff;
+  }
+  @media print {
+    body { padding: 0; max-width: none; }
+    .no-print { display: none; }
+    .page-break { page-break-before: always; }
+    .question, .problem { page-break-inside: avoid; }
+  }
+  .print-bar {
+    background: #eef4fc;
+    border: 1px solid #b8d0ee;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5pt;
+  }
+  .print-bar button {
+    background: #1f5ca8;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .cover {
+    border: 2px solid #1f5ca8;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    background: #fafcff;
+  }
+  .cover h1 {
+    font-size: 14.5pt;
+    margin: 0 0 4px;
+    color: #163d70;
+    text-align: center;
+  }
+  .cover .zh-title {
+    font-size: 13pt;
+    font-weight: 700;
+    text-align: center;
+    color: #1c1e21;
+    margin-bottom: 12px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+    font-size: 9.2pt;
+    border-top: 1px solid #cfdceb;
+    border-bottom: 1px solid #cfdceb;
+    padding: 8px 0;
+    margin-bottom: 10px;
+  }
+  .instructions {
+    font-size: 9pt;
+    margin: 0;
+    padding-left: 18px;
+  }
+  .instructions li { margin-bottom: 4px; }
+  h2.part-title {
+    background: #1f5ca8;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11.5pt;
+    margin: 22px 0 10px;
+  }
+  h3.sec-title {
+    font-size: 10.5pt;
+    color: #163d70;
+    border-bottom: 1.5px solid #cbd9ea;
+    padding-bottom: 3px;
+    margin: 14px 0 8px;
+  }
+  .rule-box {
+    background: #fff9e6;
+    border: 1px solid #e6cb7a;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 9.2pt;
+    margin-bottom: 12px;
+  }
+  .question {
+    margin-bottom: 13px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed #dde3ea;
+  }
+  .q-head { font-weight: 700; color: #163d70; margin-bottom: 3px; }
+  .zh { color: #4a5058; font-size: 9.3pt; margin-top: 2px; }
+  ul.opts { list-style: none; padding-left: 14px; margin: 5px 0 0; }
+  ul.opts li { margin-bottom: 3px; }
+  .problem {
+    border: 1px solid #d5dee8;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+  }
+  .problem h3 {
+    margin: 0 0 6px;
+    font-size: 11pt;
+    color: #163d70;
+    border-bottom: 1px solid #e1e8f0;
+    padding-bottom: 4px;
+  }
+  .sub-h { font-weight: 700; color: #2b4c7e; margin: 10px 0 4px; font-size: 10pt; }
+  table {
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 9.2pt;
+    width: auto;
+  }
+  th, td {
+    border: 1px solid #bfc9d4;
+    padding: 4px 10px;
+    text-align: center;
+  }
+  th { background: #eef3f9; font-weight: 700; }
+  .math {
+    font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+    font-size: 10.4pt;
+  }
+  .eq-block {
+    text-align: center;
+    margin: 8px 0;
+    font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+    font-size: 10.6pt;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 2px;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1px solid #1c1e21; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  ol.parts { padding-left: 20px; margin: 6px 0 0; }
+  ol.parts > li { margin-bottom: 8px; }
+  .diagram-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+  .footer-end {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 2px solid #1f5ca8;
+    font-weight: 700;
+    color: #163d70;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <span><strong>列印／輸出 PDF 提示</strong>：按右側按鈕或 <code>Cmd + P</code> 即可直接列印或「存為 PDF」給學生作答。</span>
+  <button onclick="window.print()">列印 / 存為 PDF</button>
+</div>
+
+<div class="cover">
+  <h1>International Artificial Intelligence Olympiad (IAIO) 2027 — Macau Selection Mock Exam</h1>
+  <div class="zh-title">國際人工智能奧林匹克競賽（IAIO）2027 澳門選拔賽｜全真模擬試卷（學生版）</div>
+  <div class="meta-grid">
+    <div><strong>Duration 時長：</strong>180 minutes (3 hours) / 180 分鐘</div>
+    <div><strong>Total Score 總分：</strong>100 points（Part A: 30｜Part B: 70）</div>
+    <div><strong>Student Name 姓名：</strong>_________________________</div>
+    <div><strong>Date 日期：</strong>2026 / 12 / ____</div>
+  </div>
+  <ul class="instructions">
+    <li><strong>Environment 環境：</strong>Individual closed-book exam. No internet, no notes, no communication, and no AI assistants. Type Part B solutions in <strong>Microsoft Word</strong> (Equation Editor) or <strong>LaTeX</strong> and export to PDF.<br>
+    <span class="zh">個人閉卷模擬考，禁止上網、查筆記、交談或使用 AI 工具。Part B 請模擬正式比賽，使用 <strong>Microsoft Word</strong> 或 <strong>LaTeX</strong> 輸入公式並輸出 PDF。</span></li>
+    <li><strong>Steps &amp; Precision 步驟與精度：</strong>Show all formulas, tables, and steps for Part B. Round decimal answers to <strong>4 decimal places</strong> unless exact fractions are requested.<br>
+    <span class="zh">作答題必須寫出公式、表格與關鍵步驟；除特別要求分數外，小數保留至<strong>小數點後 4 位</strong>。</span></li>
+  </ul>
+</div>
+
+<h2 class="part-title">PART A: Multiple-Choice Questions 選擇題（30 Points）</h2>
+
+<h3 class="sec-title">Section A1: Single-Choice Questions 單選題（10 × 2 pts = 20 pts）</h3>
+
+<div class="question">
+  <div class="q-head">Q1. [Data Preparation 資料準備]</div>
+  <div>A dataset has 2,000 samples, 1 categorical feature <code>Weather</code> with 4 distinct values <code>{"Sunny", "Cloudy", "Rainy", "Windy"}</code>, and 3 numerical features. A student applies One-Hot Encoding (keeping all columns) to <code>Weather</code> and standardizes the numerical features with <code>StandardScaler</code>. Which statement is <strong>correct</strong>?</div>
+  <div class="zh">一份資料集有 2,000 筆樣本、1 個類別特徵 <code>Weather</code>（4 種取值）及 3 個數值特徵。對 <code>Weather</code> 做 One-Hot 編碼（保留所有欄）並用 <code>StandardScaler</code> 標準化數值特徵。下列哪項<strong>正確</strong>？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> 7 feature columns after One-Hot; fit <code>StandardScaler</code> on the <strong>entire</strong> dataset before splitting train/test.</li>
+    <li><strong>B.</strong> 7 feature columns after One-Hot; fit <code>StandardScaler</code> <strong>only on the training set</strong>, and apply the same parameters to the test set.</li>
+    <li><strong>C.</strong> 2,003 feature columns after One-Hot; fit <code>StandardScaler</code> only on the training set.</li>
+    <li><strong>D.</strong> 4 feature columns after One-Hot; fit <code>StandardScaler</code> independently on train and independently on test.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q2. [Supervised Learning — Regularization 正則化]</div>
+  <div>Consider regularized linear regression: <span class="math">min<sub><b>w</b></sub> (1/2N) ∑ (<b>w</b><sup>T</sup><b>x</b><sub>i</sub> − y<sub>i</sub>)<sup>2</sup> + λ R(<b>w</b>)</span> (<span class="math">λ &gt; 0</span>). Which statement best compares <strong>L1 (Lasso)</strong> and <strong>L2 (Ridge)</strong> regularization?</div>
+  <div class="zh">以下哪項最準確地比較了 <strong>L1（Lasso）</strong>與 <strong>L2（Ridge）</strong>正則化？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> L2 tends to drive many weights to <strong>exact zero</strong>, performing automatic feature selection.</li>
+    <li><strong>B.</strong> L1 tends to drive many weights to <strong>exact zero</strong>, producing sparse solutions and automatic feature selection.</li>
+    <li><strong>C.</strong> Increasing <span class="math">λ</span> always reduces bias and increases variance (causing more overfitting).</li>
+    <li><strong>D.</strong> Setting <span class="math">λ = 0</span> prevents overfitting on high-dimensional data with very few samples.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q3. [Supervised Learning — Decision Trees 基尼不純度]</div>
+  <div>A decision tree node contains <strong>10</strong> examples (<strong>6</strong> positive, <strong>4</strong> negative). A split produces Left child (<strong>4</strong> positive, <strong>1</strong> negative) and Right child (<strong>2</strong> positive, <strong>3</strong> negative). Using Gini impurity <span class="math">G = 1 − ∑ p<sub>k</sub><sup>2</sup></span>, what is the Gini impurity reduction <span class="math">ΔG</span>?</div>
+  <div class="zh">某決策樹節點有 10 筆樣本（6 正 4 負），分割為左子節點（4 正 1 負）與右子節點（2 正 3 負）。該分割的基尼不純度下降量 <span class="math">ΔG</span> 為何？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> 0.04 &emsp;&emsp; <strong>B.</strong> 0.08 &emsp;&emsp; <strong>C.</strong> 0.16 &emsp;&emsp; <strong>D.</strong> 0.40</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q4. [AI Search — A* Heuristics 啟發式搜尋]</div>
+  <div>In A* search (<span class="math">f(n) = g(n) + h(n)</span>), let <span class="math">h*(n)</span> be the true minimum cost from <span class="math">n</span> to a goal, and <span class="math">c(u, v) ≥ 0</span>. Which statement is <strong>TRUE</strong>?</div>
+  <div class="zh">在 A* 搜尋中，以下哪項敘述<strong>正確</strong>？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> <span class="math">h</span> is admissible iff <span class="math">h(n) ≥ h*(n)</span> for every node <span class="math">n</span>.</li>
+    <li><strong>B.</strong> If <span class="math">h(n) = 0</span> for all <span class="math">n</span>, A* reduces to Depth-First Search (DFS).</li>
+    <li><strong>C.</strong> If <span class="math">h</span> is consistent (<span class="math">h(u) ≤ c(u, v) + h(v)</span> for all edges and <span class="math">h(goal) = 0</span>), then <span class="math">h</span> is admissible and A* graph search is optimal.</li>
+    <li><strong>D.</strong> An admissible heuristic can never expand more nodes than UCS, even if <span class="math">h</span> is negative.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q5. [Logical Reasoning 邏輯推理]</div>
+  <div>Which formula is <strong>logically equivalent</strong> to <span class="math">¬(P → Q)</span>? （以下哪式與 <span class="math">¬(P → Q)</span> 邏輯等價？）</div>
+  <ul class="opts">
+    <li><strong>A.</strong> <span class="math">¬P ∨ Q</span> &emsp;&emsp; <strong>B.</strong> <span class="math">P ∧ ¬Q</span> &emsp;&emsp; <strong>C.</strong> <span class="math">¬P ∧ Q</span> &emsp;&emsp; <strong>D.</strong> <span class="math">¬P → ¬Q</span></li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q6. [Constraint Satisfaction Problems 約束滿足問題]</div>
+  <div>In CSP backtracking search, what is the purpose of the <strong>Minimum Remaining Values (MRV)</strong> heuristic?</div>
+  <div class="zh">在 CSP 回溯搜尋中，<strong>最小剩餘值（MRV）啟發式</strong>的作用為何？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Choose the <strong>value</strong> that rules out the fewest choices for neighboring variables.</li>
+    <li><strong>B.</strong> Choose the unassigned <strong>variable</strong> with the fewest legal values left in its domain (fail-first).</li>
+    <li><strong>C.</strong> Remove all edges from the constraint graph to turn it into a tree.</li>
+    <li><strong>D.</strong> Assign variables in random order to guarantee polynomial time.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q7. [Unsupervised Learning — PCA 主成分分析]</div>
+  <div>What does the <strong>first principal component</strong> <span class="math"><b>v</b><sub>1</sub></span> (<span class="math">‖<b>v</b><sub>1</sub>‖<sub>2</sub> = 1</span>) in PCA represent?</div>
+  <div class="zh">PCA 中的<strong>第一主成分</strong> <span class="math"><b>v</b><sub>1</sub></span> 代表什麼？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Direction minimizing projected variance (smallest eigenvalue of the covariance matrix).</li>
+    <li><strong>B.</strong> Direction maximizing projected variance (largest eigenvalue of the covariance matrix).</li>
+    <li><strong>C.</strong> The cluster centroid from 1-means clustering.</li>
+    <li><strong>D.</strong> The normal vector of the maximum-margin hyperplane.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q8. [Deep Learning — CNN Output Dimension 卷積輸出維度]</div>
+  <div>A 2D convolutional layer receives a <span class="math">32 × 32</span> input feature map with kernel <span class="math">K = 5</span>, padding <span class="math">P = 2</span>, and stride <span class="math">S = 2</span>. What is the output spatial size <span class="math">O × O</span>?</div>
+  <div class="zh">二維卷積層輸入為 <span class="math">32 × 32</span>，卷積核 <span class="math">K = 5</span>、填充 <span class="math">P = 2</span>、步長 <span class="math">S = 2</span>，輸出空間尺寸為何？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> 14 × 14 &emsp;&emsp; <strong>B.</strong> 15 × 15 &emsp;&emsp; <strong>C.</strong> 16 × 16 &emsp;&emsp; <strong>D.</strong> 17 × 17</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q9. [Reinforcement Learning — Discounted Return 折扣回報]</div>
+  <div>An agent receives rewards <span class="math">R<sub>1</sub> = 4</span>, <span class="math">R<sub>2</sub> = 2</span>, <span class="math">R<sub>3</sub> = 8</span> and then terminates. With <span class="math">γ = 0.5</span>, what is <span class="math">G<sub>0</sub> = R<sub>1</sub> + γ R<sub>2</sub> + γ<sup>2</sup> R<sub>3</sub></span>?</div>
+  <div class="zh">智能體依序獲得回報 <span class="math">R<sub>1</sub> = 4, R<sub>2</sub> = 2, R<sub>3</sub> = 8</span> 後結束，若 <span class="math">γ = 0.5</span>，初始折扣回報 <span class="math">G<sub>0</sub></span> 為何？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> 6.0 &emsp;&emsp; <strong>B.</strong> 7.0 &emsp;&emsp; <strong>C.</strong> 8.5 &emsp;&emsp; <strong>D.</strong> 14.0</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q10. [Recommender Systems 推薦系統]</div>
+  <div>A brand-new film has <strong>zero user ratings or views yet</strong>, but full metadata (genre, director, cast, synopsis). Which method is <strong>best suited</strong> to recommend it immediately, and what is this challenge called?</div>
+  <div class="zh">一部全新電影<strong>尚無任何用戶評分或觀看紀錄</strong>，但有完整的類型、導演、演員與簡介。哪種方法最適合立即推薦它？此問題稱為什麼？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Pure User-Based Collaborative Filtering; <em>overfitting problem</em>.</li>
+    <li><strong>B.</strong> Pure Matrix Factorization (SVD); <em>vanishing gradient problem</em>.</li>
+    <li><strong>C.</strong> Content-Based Filtering (or hybrid using item metadata); <em>item cold-start problem</em>.</li>
+    <li><strong>D.</strong> k-means on user IDs; <em>class imbalance problem</em>.</li>
+  </ul>
+</div>
+
+<h3 class="sec-title page-break">Section A2: AI Ethics &amp; Societal Impact — Multi-Select 多選題（5 × 2 pts = 10 pts）</h3>
+<div class="rule-box">
+  <strong>Scoring Rule 計分規則：</strong>Select <strong>ALL good / reasonable answers</strong> for each question. Full credit (2 pts) is awarded <strong>only if your exact set of choices is correct</strong> (0 pts for missing or extra selections).<br>
+  每題請選出<strong>所有合理選項</strong>，全對才得 2 分，多選或漏選皆為 0 分（仿照 IAIO 2024 Q2）。
+</div>
+
+<div class="question">
+  <div class="q-head">Q11. [Expected Risk Dilemma 期望風險兩難]</div>
+  <div>An emergency floodgate system faces a storm failure: doing nothing gives a <strong>40%</strong> chance of flooding <strong>5</strong> houses; diverting water gives a <strong>20%</strong> chance of flooding <strong>10</strong> houses elsewhere. Which statements are <strong>reasonable</strong>?</div>
+  <div class="zh">緊急防洪閘門系統面臨選擇：不動作有 40% 機率淹沒 5 間房屋；分流有 20% 機率淹沒另一山谷的 10 間房屋。以下哪些陳述合理？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Do nothing because the expected number of flooded houses is strictly smaller.</li>
+    <li><strong>B.</strong> Divert water because the expected number of flooded houses is strictly smaller.</li>
+    <li><strong>C.</strong> Both choices have the exact same expected value (2.0 houses), so expected value alone does not settle the decision.</li>
+    <li><strong>D.</strong> This is an ethical and policy dilemma involving risk tolerance and fairness between communities, requiring human-defined ethical guidelines.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q12. [Algorithmic Bias in Scholarship Screening 獎學金篩選偏見]</div>
+  <div>A university's AI scholarship screener trained on 15 years of historical data systematically gives lower scores to rural students due to fewer historical applicants and costly extracurriculars. Which actions are <strong>good responses</strong>?</div>
+  <div class="zh">大學以過去 15 年資料訓練的獎學金篩選 AI 系統性壓低鄉村學生的分數。以下哪些應對做法良好？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Ignore the audit because the model reflects objective historical data.</li>
+    <li><strong>B.</strong> Remove or adjust proxy features that penalize socioeconomic background, and evaluate subgroup fairness metrics.</li>
+    <li><strong>C.</strong> Keep humans in the loop to review borderline cases in light of each applicant's opportunities.</li>
+    <li><strong>D.</strong> Collect more representative data and regularly re-audit the system after deployment.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q13. [Medical Diagnostic AI Disparity 醫療 AI 效能落差]</div>
+  <div>A hospital's skin-lesion AI achieves 94% overall accuracy, but only 68% sensitivity (recall) on darker skin tones vs. 95% on lighter skin tones due to dataset underrepresentation. Which actions are <strong>ethically appropriate</strong>?</div>
+  <div class="zh">醫院皮膚病變診斷 AI 整體準確率 94%，但對深色皮膚召回率僅 68%（淺色皮膚 95%）。以下哪些做法符合倫理？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Immediately inform clinicians of this limitation so they do not rely solely on the model for underrepresented groups.</li>
+    <li><strong>B.</strong> Suspend or restrict autonomous deployment for affected groups until retrained and validated on diverse data.</li>
+    <li><strong>C.</strong> Continue unchanged for all patients since 94% overall accuracy meets the hospital benchmark.</li>
+    <li><strong>D.</strong> Partner with diverse clinics (with patient consent and privacy protection) to collect balanced data and run subgroup validation.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q14. [Transparency &amp; Accountability in Public AI 公共 AI 透明度]</div>
+  <div>A city government uses a proprietary ML algorithm to prioritize road-repair funding. Citizens complain it is a "black box." Which measures are <strong>good ways</strong> to improve transparency and accountability?</div>
+  <div class="zh">市政府使用閉源演算法分配修路經費，市民質疑其為黑箱。以下哪些措施有助提升透明與問責？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Keep the algorithm, inputs, and results completely secret to avoid public debate.</li>
+    <li><strong>B.</strong> Publish a clear non-technical explanation of input factors, weighting logic, and fairness safeguards.</li>
+    <li><strong>C.</strong> Commission an independent third-party fairness audit and publish the report.</li>
+    <li><strong>D.</strong> Provide a formal appeal/feedback channel for communities to challenge erroneous data or unfair allocations.</li>
+  </ul>
+</div>
+
+<div class="question">
+  <div class="q-head">Q15. [Copyright &amp; Privacy in Training Data 版權與私隱]</div>
+  <div>A startup plans to train a generative AI on millions of scraped articles, photos, and forum posts. Which practices responsibly address <strong>copyright and privacy</strong>?</div>
+  <div class="zh">新創公司計畫爬取網路文章、照片與論壇貼文訓練生成式 AI。以下哪些做法負責任？</div>
+  <ul class="opts">
+    <li><strong>A.</strong> Obtain explicit licenses/permission or restrict training to verified public-domain / open-licensed datasets.</li>
+    <li><strong>B.</strong> Filter and anonymize personally identifiable information (PII) before training.</li>
+    <li><strong>C.</strong> Provide opt-out mechanisms and clear attribution/compensation agreements with creators.</li>
+    <li><strong>D.</strong> Scrape freely as long as the startup promises not to charge users for the first six months.</li>
+  </ul>
+</div>
+
+<h2 class="part-title page-break">PART B: Written Analytical Problems 作答題（70 Points）</h2>
+
+<div class="problem">
+  <h3>Problem 1: Evaluation of ML Models on Imbalanced Data（10 Points）</h3>
+  <div>An online payment company detects <strong>fraudulent credit-card transactions</strong>. In a test set of <strong>5,000</strong> transactions, only <strong>2%</strong> (100) are fraudulent (<span class="math">y = 1</span>) and <strong>98%</strong> (4,900) are legitimate (<span class="math">y = 0</span>).</div>
+  <div class="zh">某支付公司偵測信用卡盜刷交易：5,000 筆測試交易中僅 2%（100 筆）為盜刷（正類），98%（4,900 筆）為正常交易（負類）。</div>
+  <ol class="parts">
+    <li><strong>(a) [2 pts]</strong> Explain why <strong>Accuracy</strong> is misleading here, and construct a concrete numerical example using this 5,000-transaction test set.<br>
+    <span class="zh">解釋為何 Accuracy 在此問題會產生誤導，並用本題 5,000 筆交易構造具體數值反例。</span></li>
+    <li><strong>(b) [4 pts]</strong> Model M yields: <span class="math">TP = 80, FN = 20, FP = 40, TN = 4860</span>. Write down the formulas and compute <strong>Accuracy</strong>, <strong>Precision</strong>, <strong>Recall</strong>, and <strong>F<sub>1</sub>-score</strong> (exact fraction and 4 decimal places).<br>
+    <span class="zh">寫出公式並計算模型 M 的 Accuracy、Precision、Recall 與 F<sub>1</sub>-score（精確分數及 4 位小數）。</span></li>
+    <li><strong>(c) [4 pts]</strong> Give one trivial classifier achieving near-100% Precision yet failing badly, and one achieving 100% Recall yet failing badly [2 pts]. Explain why F<sub>1</sub> addresses both weaknesses, and briefly discuss the FP vs. FN trade-off in fraud detection [2 pts].<br>
+    <span class="zh">分別舉出「只取巧 Precision」與「只取巧 Recall」的無用分類器例子 [2 分]；說明 F<sub>1</sub> 如何同時懲罰兩者，並簡述盜刷情境下 FP 與 FN 的實際權衡 [2 分]。</span></li>
+  </ol>
+</div>
+
+<div class="problem">
+  <h3>Problem 2: AI Search (A*) and Constraint Satisfaction (CSP)（12 Points）</h3>
+  <div class="sub-h">Part I: A* Search（7 Points）</div>
+  <div class="diagram-wrap">
+    <svg width="410" height="175" viewBox="0 0 410 175">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2c3e50"/>
+        </marker>
+      </defs>
+      <!-- Edges -->
+      <line x1="60" y1="88" x2="132" y2="42" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="86" y="56" font-size="11" font-weight="700" fill="#b33939">2</text>
+
+      <line x1="60" y1="88" x2="132" y2="134" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="86" y="128" font-size="11" font-weight="700" fill="#b33939">5</text>
+
+      <line x1="168" y1="36" x2="246" y2="36" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="206" y="29" font-size="11" font-weight="700" fill="#b33939">4</text>
+
+      <line x1="164" y1="48" x2="250" y2="126" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="214" y="83" font-size="11" font-weight="700" fill="#b33939">7</text>
+
+      <line x1="168" y1="140" x2="246" y2="140" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="206" y="156" font-size="11" font-weight="700" fill="#b33939">2</text>
+
+      <line x1="282" y1="44" x2="348" y2="80" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="318" y="55" font-size="11" font-weight="700" fill="#b33939">5</text>
+
+      <line x1="282" y1="132" x2="348" y2="96" stroke="#2c3e50" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="318" y="128" font-size="11" font-weight="700" fill="#b33939">3</text>
+
+      <!-- Nodes -->
+      <circle cx="44" cy="88" r="18" fill="#eaf2fb" stroke="#1f5ca8" stroke-width="2"/>
+      <text x="44" y="92" font-size="12" font-weight="700" text-anchor="middle">S</text>
+      <text x="44" y="120" font-size="9.5" fill="#1f5ca8" text-anchor="middle">h=8</text>
+
+      <circle cx="150" cy="36" r="18" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+      <text x="150" y="40" font-size="12" font-weight="700" text-anchor="middle">A</text>
+      <text x="150" y="13" font-size="9.5" fill="#1f5ca8" text-anchor="middle">h=7</text>
+
+      <circle cx="150" cy="140" r="18" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+      <text x="150" y="144" font-size="12" font-weight="700" text-anchor="middle">B</text>
+      <text x="150" y="170" font-size="9.5" fill="#1f5ca8" text-anchor="middle">h=4</text>
+
+      <circle cx="266" cy="36" r="18" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+      <text x="266" y="40" font-size="12" font-weight="700" text-anchor="middle">C</text>
+      <text x="266" y="13" font-size="9.5" fill="#1f5ca8" text-anchor="middle">h=4</text>
+
+      <circle cx="266" cy="140" r="18" fill="#fff" stroke="#2c3e50" stroke-width="1.8"/>
+      <text x="266" y="144" font-size="12" font-weight="700" text-anchor="middle">D</text>
+      <text x="266" y="170" font-size="9.5" fill="#1f5ca8" text-anchor="middle">h=2</text>
+
+      <circle cx="366" cy="88" r="18" fill="#e9f7ef" stroke="#1e8449" stroke-width="2.2"/>
+      <text x="366" y="92" font-size="12" font-weight="700" text-anchor="middle">G</text>
+      <text x="366" y="120" font-size="9.5" fill="#1e8449" text-anchor="middle">h=0</text>
+    </svg>
+    <div>
+      <table>
+        <thead><tr><th>Edge</th><th>Cost</th><th>Edge</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>S → A</td><td>2</td><td>B → D</td><td>2</td></tr>
+          <tr><td>S → B</td><td>5</td><td>C → G</td><td>5</td></tr>
+          <tr><td>A → C</td><td>4</td><td>D → G</td><td>3</td></tr>
+          <tr><td>A → D</td><td>7</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <ol class="parts">
+    <li><strong>(a) [3 pts]</strong> Determine whether <span class="math">h</span> is <strong>admissible</strong> and whether it is <strong>consistent</strong>. Justify both explicitly (compute true shortest costs <span class="math">h*(n)</span> and check <span class="math">h(u) ≤ c(u, v) + h(v)</span> for every edge).<br>
+    <span class="zh">判斷 <span class="math">h</span> 是否可採納（admissible）及是否一致（consistent），並寫出完整驗證過程。</span></li>
+    <li><strong>(b) [4 pts]</strong> Trace <strong>A* graph search</strong> from <code>S</code> to <code>G</code>, showing at each step: popped node, <span class="math">g, h, f</span>, and updated frontier. <em>Tie-breaking</em>: expand alphabetically (e.g., <code>A</code> before <code>B</code>, <code>C</code> before <code>G</code>). State the optimal path and total cost.<br>
+    <span class="zh">逐步追蹤從 <code>S</code> 到 <code>G</code> 的 A* 圖搜尋（<span class="math">f</span> 相同時按字母順序優先），寫出最優路徑與總代價。</span></li>
+  </ol>
+
+  <div class="sub-h">Part II: Constraint Satisfaction Problem &amp; Arc Consistency（5 Points）</div>
+  <div>Three variables <span class="math">X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub></span> have initial domains <span class="math">D(X<sub>1</sub>) = D(X<sub>2</sub>) = D(X<sub>3</sub>) = {1, 2, 3}</span>, subject to: (1) <span class="math">X<sub>1</sub> &lt; X<sub>2</sub></span>, (2) <span class="math">X<sub>2</sub> ≠ X<sub>3</sub></span>, (3) <span class="math">X<sub>1</sub> + X<sub>3</sub> = 4</span>.</div>
+  <ol class="parts" start="3">
+    <li><strong>(c) [5 pts]</strong> Apply <strong>Arc Consistency (AC-3)</strong> to prune the domains, showing which values are removed and why, and state the reduced domains [3 pts]. Then list <strong>all valid complete solutions</strong> <span class="math">(X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>)</span> [2 pts].<br>
+    <span class="zh">執行弧一致性（AC-3）縮減定義域並寫出最終定義域 [3 分]；列出所有滿足全部約束的完整解 [2 分]。</span></li>
+  </ol>
+</div>
+
+<div class="problem page-break">
+  <h3>Problem 3: Unsupervised Learning (k-means) &amp; Recommender Systems（12 Points）</h3>
+  <div class="sub-h">Part I: k-means Clustering（8 Points）</div>
+  <div>Six 2D points are given below. Run <span class="math">k</span>-means (<span class="math">k = 2</span>) with Euclidean distance and initial centroids <span class="math">θ<sub>A,0</sub> = (1, 2)</span> (<span class="math">P<sub>1</sub></span>) and <span class="math">θ<sub>B,0</sub> = (4, 6)</span> (<span class="math">P<sub>6</sub></span>).</div>
+  <table>
+    <thead><tr><th>Point</th><th>P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th><th>P<sub>5</sub></th><th>P<sub>6</sub></th></tr></thead>
+    <tbody><tr><td>(x, y)</td><td>(1, 2)</td><td>(2, 1)</td><td>(3, 3)</td><td>(5, 4)</td><td>(6, 5)</td><td>(4, 6)</td></tr></tbody>
+  </table>
+  <ol class="parts">
+    <li><strong>(a) [3 pts]</strong> Perform the first <strong>Assignment step</strong>: compute Euclidean distances to <span class="math">θ<sub>A,0</sub></span> and <span class="math">θ<sub>B,0</sub></span> for all 6 points and assign each to Cluster A or B in a table.<br>
+    <span class="zh">執行第一輪指派步驟，列表計算各點到兩初始中心的歐氏距離並指派分群。</span></li>
+    <li><strong>(b) [3 pts]</strong> Write the centroid update formula, compute <span class="math">θ<sub>A,1</sub></span> and <span class="math">θ<sub>B,1</sub></span>, and verify whether a second assignment step changes any cluster (convergence).<br>
+    <span class="zh">寫出更新公式、計算新中心 <span class="math">θ<sub>A,1</sub>, θ<sub>B,1</sub></span>，並驗證第二輪指派是否已收斂。</span></li>
+    <li><strong>(c) [2 pts]</strong> Briefly <strong>prove</strong> that <span class="math">k</span>-means (with fixed tie-breaking) never revisits a partition and always terminates in finitely many steps.<br>
+    <span class="zh">簡要證明 <span class="math">k</span>-means 不會重複同一分組且必在有限步內終止。</span></li>
+  </ol>
+
+  <div class="sub-h">Part II: User-Based Collaborative Filtering（4 Points）</div>
+  <div>User ratings (1–5 scale) for films <span class="math">I<sub>1</sub> … I<sub>5</sub></span> (<span class="math">U<sub>1</sub></span> has not rated <span class="math">I<sub>5</sub></span>):</div>
+  <table>
+    <thead><tr><th>User</th><th>I<sub>1</sub></th><th>I<sub>2</sub></th><th>I<sub>3</sub></th><th>I<sub>4</sub></th><th>I<sub>5</sub></th></tr></thead>
+    <tbody>
+      <tr><td>U<sub>1</sub></td><td>4</td><td>2</td><td>2</td><td>1</td><td><strong>?</strong></td></tr>
+      <tr><td>U<sub>2</sub></td><td>4</td><td>2</td><td>1</td><td>2</td><td>5</td></tr>
+      <tr><td>U<sub>3</sub></td><td>1</td><td>2</td><td>2</td><td>4</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <ol class="parts" start="4">
+    <li><strong>(d) [4 pts]</strong> Using co-rated items <span class="math">{I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>, I<sub>4</sub>}</span>, compute cosine similarities <span class="math">sim(U<sub>1</sub>, U<sub>2</sub>)</span> and <span class="math">sim(U<sub>1</sub>, U<sub>3</sub>)</span> [2 pts], then predict <span class="math">r̂<sub>U<sub>1</sub>, I<sub>5</sub></sub></span> via similarity-weighted average [2 pts].<br>
+    <span class="zh">利用共同評分項目計算餘弦相似度 [2 分]，並以相似度加權平均預測 <span class="math">U<sub>1</sub></span> 對 <span class="math">I<sub>5</sub></span> 的評分 [2 分]。</span></li>
+  </ol>
+</div>
+
+<div class="problem">
+  <h3>Problem 4: Transformer Architecture &amp; Parameter Counting（10 Points）</h3>
+  <div>A Transformer encoder has vocabulary size <span class="math">V = 16,384 (2<sup>14</sup>)</span>, model dimension <span class="math">d = 512 (2<sup>9</sup>)</span>, attention heads <span class="math">h = 8</span> (<span class="math">d<sub>k</sub> = d<sub>v</sub> = 64</span>), FFN hidden dimension <span class="math">f = 2,048 (2<sup>11</sup>)</span>, and <span class="math">L = 6</span> identical layers. Count <strong>weight matrices only</strong> (ignore biases and LayerNorm unless noted, and state this assumption).</div>
+  <div class="zh">某 Transformer 編碼器超參數如上；除特別說明外僅計算權重矩陣參數（忽略 bias 與 LayerNorm，作答時請註明）。</div>
+  <ol class="parts">
+    <li><strong>(a) [2 pts]</strong> Calculate the number of parameters in the <strong>token embedding matrix</strong>. <span class="zh">（求 Embedding 矩陣參數量）</span></li>
+    <li><strong>(b) [3 pts]</strong> Calculate the parameters in the <strong>Multi-Head Self-Attention (MHA)</strong> sub-layer of <strong>one</strong> layer (all <span class="math">W<sub>Q</sub><sup>(i)</sup>, W<sub>K</sub><sup>(i)</sup>, W<sub>V</sub><sup>(i)</sup></span> plus output projection <span class="math">W<sub>O</sub></span>). <span class="zh">（求單層 MHA 總參數量）</span></li>
+    <li><strong>(c) [2 pts]</strong> Calculate the weight parameters in the <strong>FFN</strong> sub-layer (<span class="math">d → f → d</span>) of <strong>one</strong> layer, and briefly note the count if biases were included. <span class="zh">（求單層 FFN 權重參數量，並註明計入 bias 時的總數）</span></li>
+    <li><strong>(d) [3 pts]</strong> Calculate the <strong>total number of parameters</strong> in the entire model (embedding + 6 layers, ignoring positional encodings, biases, and LayerNorm). <span class="zh">（求全模型總參數量並列出拆解）</span></li>
+  </ol>
+</div>
+
+<div class="problem page-break">
+  <h3>Problem 5: MDP, Bellman Equations &amp; Q-Learning（14 Points）</h3>
+  <div class="diagram-wrap">
+    <svg width="240" height="125" viewBox="0 0 240 125">
+      <rect x="10" y="10" width="70" height="50" fill="#eaf2fb" stroke="#1f5ca8" stroke-width="1.6"/>
+      <rect x="80" y="10" width="70" height="50" fill="#fff8e6" stroke="#1f5ca8" stroke-width="1.6"/>
+      <rect x="150" y="10" width="70" height="50" fill="#fff" stroke="#1f5ca8" stroke-width="1.6"/>
+      <rect x="10" y="60" width="70" height="50" fill="#f7f8fa" stroke="#1f5ca8" stroke-width="1.6"/>
+      <rect x="80" y="60" width="70" height="50" fill="#f7f8fa" stroke="#1f5ca8" stroke-width="1.6"/>
+      <rect x="150" y="60" width="70" height="50" fill="#f7f8fa" stroke="#1f5ca8" stroke-width="1.6"/>
+
+      <text x="22" y="27" font-size="11" font-weight="700">s1</text>
+      <text x="45" y="47" font-size="9.5" fill="#1f5ca8" text-anchor="middle">π: → (R=2)</text>
+
+      <text x="92" y="27" font-size="11" font-weight="700">s2</text>
+      <text x="115" y="47" font-size="9.5" fill="#b06b00" text-anchor="middle">π: ↓ (R=3)</text>
+
+      <text x="162" y="27" font-size="11" font-weight="700">s3</text>
+      <text x="185" y="47" font-size="9.5" fill="#555" text-anchor="middle">π: ↓</text>
+
+      <text x="22" y="77" font-size="11" font-weight="700">s4</text>
+      <text x="45" y="97" font-size="9.5" fill="#555" text-anchor="middle">π: ↓</text>
+
+      <text x="92" y="77" font-size="11" font-weight="700">s5</text>
+      <text x="115" y="97" font-size="9.5" fill="#555" text-anchor="middle">π: ↓</text>
+
+      <text x="162" y="77" font-size="11" font-weight="700">s6</text>
+      <text x="185" y="97" font-size="9.5" fill="#555" text-anchor="middle">π: ↓</text>
+    </svg>
+    <div style="flex:1; min-width: 260px;">
+      <div><strong>Stochastic Transitions:</strong> 0.7 intended direction, 0.1 left, 0.1 right, 0.1 down (hitting a wall keeps the agent in the same state).</div>
+      <div><strong>Rewards:</strong> <span class="math">R(s<sub>1</sub>, right) = 2</span>, <span class="math">R(s<sub>2</sub>, down) = 3</span>, all others 0. <strong>Discount:</strong> <span class="math">γ = 0.8</span>.</div>
+      <div><strong>Policy π:</strong> <span class="math">π(s<sub>1</sub>) = right</span>; <span class="math">π(s<sub>i</sub>) = down</span> for <span class="math">i = 2…6</span>.</div>
+    </div>
+  </div>
+  <ol class="parts">
+    <li><strong>(a) [3 pts]</strong> Construct the transition probability table <span class="math">P(s′ | s, π(s))</span> for <span class="math">s<sub>1</sub>, s<sub>2</sub>, s<sub>3</sub></span> (combine duplicate outcomes and verify row sums = 1). <span class="zh">（建立 <span class="math">s<sub>1</sub>, s<sub>2</sub>, s<sub>3</sub></span> 轉移機率表並驗算總和為 1）</span></li>
+    <li><strong>(b) [3 pts]</strong> With <span class="math">V<sup>(0)</sup>(s) = 0</span> for all <span class="math">s</span>, compute <span class="math">Q<sup>(0)</sup>(s<sub>1</sub>, right)</span> [1 pt]. Write the exact Bellman expectation equation for <span class="math">V<sub>π</sub>(s<sub>1</sub>)</span> [2 pts]. <span class="zh">（求初始 <span class="math">Q<sup>(0)</sup>(s<sub>1</sub>, right)</span> 及 <span class="math">V<sub>π</sub>(s<sub>1</sub>)</span> 的 Bellman 方程）</span></li>
+    <li><strong>(c) [6 pts]</strong> Explain why <span class="math">V<sub>π</sub>(s<sub>4</sub>) = V<sub>π</sub>(s<sub>5</sub>) = V<sub>π</sub>(s<sub>6</sub>) = 0</span> [1 pt]; write the 3-equation system in matrix form <span class="math">A<b>v</b> = <b>b</b></span> [2 pts]; solve for <span class="math">V<sub>π</sub>(s<sub>1</sub>), V<sub>π</sub>(s<sub>2</sub>), V<sub>π</sub>(s<sub>3</sub>)</span> to 4 decimal places [3 pts]. <span class="zh">（說明下排為 0、寫成矩陣方程並解出數值，保留 4 位小數）</span></li>
+    <li><strong>(d) [2 pts]</strong> Using Q-learning <span class="math">Q(s,a) ← Q(s,a) + α [r + γ max<sub>a′</sub> Q(s′, a′) − Q(s,a)]</span> with <span class="math">α = 0.5, γ = 0.8</span>, current <span class="math">Q(s<sub>1</sub>, right) = 1.0</span>, transition <span class="math">(s<sub>1</sub>, right, r = 2, s′ = s<sub>2</sub>)</span>, and <span class="math">max<sub>a′</sub> Q(s<sub>2</sub>, a′) = 2.5</span>, compute <span class="math">Q<sub>new</sub>(s<sub>1</sub>, right)</span>. <span class="zh">（計算一步 Q-learning 更新值）</span></li>
+  </ol>
+</div>
+
+<div class="problem">
+  <h3>Problem 6: Kernel Methods, Dual Perceptron &amp; Logical Resolution（12 Points）</h3>
+  <div class="sub-h">Part I: Kernel Trick &amp; Dual Perceptron（8 Points）</div>
+  <div>Consider the polynomial kernel for <span class="math"><b>x</b> = (x<sub>1</sub>, x<sub>2</sub>)<sup>T</sup>, <b>z</b> = (z<sub>1</sub>, z<sub>2</sub>)<sup>T</sup> ∈ ℝ<sup>2</sup></span>: &nbsp; <span class="math">κ(<b>x</b>, <b>z</b>) = (<b>x</b><sup>T</sup><b>z</b> + 1)<sup>2</sup> = (x<sub>1</sub>z<sub>1</sub> + x<sub>2</sub>z<sub>2</sub> + 1)<sup>2</sup></span>.</div>
+  <ol class="parts">
+    <li><strong>(a) [3 pts]</strong> Expand <span class="math">κ(<b>x</b>, <b>z</b>)</span> and construct an explicit feature map <span class="math">ϕ : ℝ<sup>2</sup> → ℝ<sup>6</sup></span> such that <span class="math">κ(<b>x</b>, <b>z</b>) = ⟨ϕ(<b>x</b>), ϕ(<b>z</b>)⟩</span>.<br>
+    <span class="zh">展開核函數並明確寫出六維特徵映射 <span class="math">ϕ(<b>x</b>) ∈ ℝ<sup>6</sup></span>。</span></li>
+    <li><strong>(b) [2 pts]</strong> For training points <span class="math">(<b>x</b><sub>1</sub>, y<sub>1</sub>) = ((0,0), −1)</span>, <span class="math">(<b>x</b><sub>2</sub>, y<sub>2</sub>) = ((1,0), +1)</span>, <span class="math">(<b>x</b><sub>3</sub>, y<sub>3</sub>) = ((0,1), +1)</span>, compute the <span class="math">3 × 3</span> Kernel Matrix <span class="math">K</span> (<span class="math">K<sub>ij</sub> = κ(<b>x</b><sub>i</sub>, <b>x</b><sub>j</sub>)</span>) and verify symmetry.<br>
+    <span class="zh">計算 3×3 核矩陣 <span class="math">K</span> 並確認對稱性。</span></li>
+    <li><strong>(c) [3 pts]</strong> Given <span class="math"><b>w</b> = ∑ α<sub>j</sub> y<sub>j</sub> ϕ(<b>x</b><sub>j</sub>)</span>, show how <span class="math">ŷ(<b>x</b>) = sgn(⟨<b>w</b>, ϕ(<b>x</b>)⟩)</span> can be written using only <span class="math">α<sub>j</sub>, y<sub>j</sub>, κ(<b>x</b><sub>j</sub>, <b>x</b>)</span> [1 pt]. With <span class="math"><b>α</b> = (1, 1, 1)</span>, classify <span class="math"><b>x</b><sub>test</sub> = (1, 1)<sup>T</sup></span> without computing <span class="math">ϕ</span> [2 pts].<br>
+    <span class="zh">寫出核化預測公式 [1 分]，並以 <span class="math"><b>α</b> = (1, 1, 1)</span> 對測試點 <span class="math">(1, 1)<sup>T</sup></span> 分類 [2 分]。</span></li>
+  </ol>
+
+  <div class="sub-h">Part II: Propositional Logic &amp; Resolution（4 Points）</div>
+  <ol class="parts" start="4">
+    <li><strong>(d) [4 pts]</strong> Given Knowledge Base: (1) <span class="math">P → Q</span>, (2) <span class="math">Q → R</span>, (3) <span class="math">P ∨ S</span>, (4) <span class="math">¬S</span>. Convert all KB sentences and the negated query <span class="math">¬R</span> into <strong>CNF clauses</strong> [2 pts], and use step-by-step <strong>Resolution</strong> to derive the empty clause <span class="math">□</span>, proving <span class="math">KB ⊨ R</span> [2 pts].<br>
+    <span class="zh">將知識庫與目標否定 <span class="math">¬R</span> 轉為 CNF 子句 [2 分]，並逐步以歸結法推導出空子句 <span class="math">□</span> 完成反證 [2 分]。</span></li>
+  </ol>
+</div>
+
+<div class="footer-end">— End of Examination 試卷完 —</div>
+</body>
+</html>
