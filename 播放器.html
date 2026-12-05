@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>解題影片播放器</title>
+<script src="播放器資料.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif;
+       background:#0b1220;color:#e2e8f3;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+  .back{display:inline-block;color:#7dd3fc;text-decoration:none;font-size:14px;margin-bottom:12px}
+  .back:hover{text-decoration:underline}
+  h1{margin:0 0 4px;font-size:21px;line-height:1.35}
+  .sub{margin:0 0 14px;color:#8da1be;font-size:13.5px}
+  video{width:100%;display:block;border-radius:14px;background:#000;
+        box-shadow:0 8px 34px rgba(0,0,0,.5)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;
+       background:rgba(17,26,43,.8);border:1px solid #1d2b45;border-radius:14px;padding:12px 14px}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .lab{font-size:12px;color:#7d8da8;letter-spacing:.06em;margin-right:2px}
+  button{font:inherit;font-size:13.5px;font-weight:700;color:#cfe0f7;cursor:pointer;
+         background:rgba(255,255,255,.04);border:1px solid #27405f;border-radius:9px;padding:7px 12px}
+  button:hover{border-color:#3e6c9f;background:rgba(125,211,252,.1)}
+  button.on{background:#2b6ef5;border-color:#2b6ef5;color:#fff}
+  .spacer{flex:1 1 auto}
+  .skip{font-size:13px;padding:7px 10px}
+  .hint{margin-top:10px;color:#64748b;font-size:12.5px}
+  h2{margin:26px 0 10px;font-size:15px;color:#9fb0ca;letter-spacing:.05em}
+  ol.chap{list-style:none;margin:0;padding:0;display:grid;gap:7px;
+          grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  ol.chap li{display:flex}
+  ol.chap button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;
+                 padding:10px 13px;font-weight:600}
+  ol.chap .n{color:#7dd3fc;font-size:12px;font-weight:700;min-width:50px;font-variant-numeric:tabular-nums}
+  ol.chap button.now{background:rgba(43,110,245,.22);border-color:#2b6ef5}
+  @media (max-width:560px){h1{font-size:18px}.bar{padding:10px}button{padding:7px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 回所有題目</a>
+  <h1 id="title">載入中…</h1>
+  <p class="sub" id="sub"></p>
+
+  <video id="v" controls playsinline preload="metadata"></video>
+
+  <div class="bar">
+    <div class="grp">
+      <span class="lab">速度</span>
+      <button data-sp="0.5">0.5×</button>
+      <button data-sp="0.75">0.75×</button>
+      <button data-sp="1" class="on">1×</button>
+      <button data-sp="1.25">1.25×</button>
+      <button data-sp="1.5">1.5×</button>
+      <button data-sp="2">2×</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="grp">
+      <button class="skip" id="b5">↺ 退 5 秒</button>
+      <button class="skip" id="f5">前進 5 秒 ↻</button>
+      <button class="skip" id="cc">字幕：開</button>
+    </div>
+  </div>
+  <p class="hint">鍵盤：空白鍵播放／暫停、← → 退或進 5 秒、↑ ↓ 調速度、S 開關字幕。
+     聽不懂就按 0.75×，熟了按 1.5× 複習。</p>
+
+  <h2 id="chaptitle">逐步跳轉</h2>
+  <ol class="chap" id="chap"></ol>
+</div>
+<script>
+(function () {
+  var key = new URLSearchParams(location.search).get('v');
+  var d = (window.PLAYER_DATA || {})[key];
+  var v = document.getElementById('v');
+  if (!d) {
+    document.getElementById('title').textContent = '找不到這支影片';
+    document.getElementById('sub').textContent = '請從首頁重新點進來。';
+    return;
+  }
+  document.title = d.title + '｜解題影片';
+  document.getElementById('title').textContent = d.title;
+  document.getElementById('sub').textContent = d.pts + '　•　全長 ' + d.dur;
+  v.src = d.mp4;
+  if (d.vtt) {
+    var tr = document.createElement('track');
+    tr.kind = 'subtitles'; tr.label = '中文字幕'; tr.srclang = 'zh'; tr.src = d.vtt; tr.default = true;
+    v.appendChild(tr);
+  }
+
+  // ---- 速度：記住上次選的 ----
+  var SPKEY = 'iaio-speed';
+  var btns = [].slice.call(document.querySelectorAll('[data-sp]'));
+  function setSpeed(s, save) {
+    v.playbackRate = s;
+    btns.forEach(function (b) { b.classList.toggle('on', parseFloat(b.dataset.sp) === s); });
+    if (save !== false) { try { localStorage.setItem(SPKEY, s); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.onclick = function () { setSpeed(parseFloat(b.dataset.sp)); };
+  });
+  var saved = null;
+  try { saved = parseFloat(localStorage.getItem(SPKEY)); } catch (e) {}
+  v.addEventListener('loadedmetadata', function () { setSpeed(saved > 0 ? saved : 1, false); });
+
+  // ---- 前後跳 ----
+  function seek(n) { v.currentTime = Math.max(0, Math.min(v.duration || 1e9, v.currentTime + n)); }
+  document.getElementById('b5').onclick = function () { seek(-5); };
+  document.getElementById('f5').onclick = function () { seek(5); };
+
+  // ---- 字幕開關 ----
+  var ccBtn = document.getElementById('cc');
+  function ccOn() { return v.textTracks[0] && v.textTracks[0].mode === 'showing'; }
+  ccBtn.onclick = function () {
+    var t = v.textTracks[0]; if (!t) return;
+    t.mode = t.mode === 'showing' ? 'hidden' : 'showing';
+    ccBtn.textContent = '字幕：' + (t.mode === 'showing' ? '開' : '關');
+  };
+
+  // ---- 章節 ----
+  var ol = document.getElementById('chap');
+  (d.chapters || []).forEach(function (c, i) {
+    var mm = Math.floor(c.t / 60), ss = Math.round(c.t % 60);
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.innerHTML = '<span class="n">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</span><span>' + c.title + '</span>';
+    b.onclick = function () { v.currentTime = c.t + 0.05; v.play(); };
+    li.appendChild(b); ol.appendChild(li);
+  });
+  if (!(d.chapters || []).length) {
+    document.getElementById('chaptitle').style.display = 'none';
+  }
+  var cbtns = [].slice.call(ol.querySelectorAll('button'));
+  v.addEventListener('timeupdate', function () {
+    var t = v.currentTime, cur = -1;
+    (d.chapters || []).forEach(function (c, i) { if (t >= c.t - 0.05) cur = i; });
+    cbtns.forEach(function (b, i) { b.classList.toggle('now', i === cur); });
+  });
+
+  // ---- 鍵盤 ----
+  var SP = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  document.addEventListener('keydown', function (e) {
+    if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === ' ') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); seek(-5); }
+    else if (k === 'ArrowRight') { e.preventDefault(); seek(5); }
+    else if (k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      var i = SP.indexOf(v.playbackRate);
+      if (i < 0) i = 2;
+      setSpeed(SP[Math.max(0, Math.min(SP.length - 1, i + (k === 'ArrowUp' ? 1 : -1)))]);
+    } else if (k === 's' || k === 'S') { ccBtn.click(); }
+  });
+})();
+</script>
+</body>
+</html>
