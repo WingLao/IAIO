@@ -95,78 +95,103 @@ window.PLAYER_DATA = {
  "P1_不平衡資料評估": {
   "title": "不平衡資料評估與混淆矩陣",
   "pts": "PROBLEM 1 · 6 步　•　10 分 · Easy",
-  "dur": "7 分 12 秒",
-  "mp4": "影片/P1_不平衡資料評估/IAIO2027_P1_不平衡資料評估_202612041839.mp4",
-  "vtt": "影片/P1_不平衡資料評估/IAIO2027_P1_不平衡資料評估_202612041839.vtt",
+  "dur": "10 分 32 秒",
+  "mp4": "影片/P1_不平衡資料評估/P1_不平衡資料評估_202612052055.mp4",
+  "vtt": "影片/P1_不平衡資料評估/P1_不平衡資料評估_202612052055.vtt",
   "chapters": [
    {
     "t": 3.2,
-    "end": 61.34,
-    "title": "先讀題、把百分比換成實際筆數"
+    "end": 68.24,
+    "title": "Step 1 · Percentages → counts"
    },
    {
-    "t": 61.34,
-    "end": 127.04,
-    "title": "(a) 思考反例：為什麼 Accuracy 會騙人？"
+    "t": 68.24,
+    "end": 145.32,
+    "title": "Step 2 · What the four cells mean"
    },
    {
-    "t": 127.04,
-    "end": 207.51,
-    "title": "(b) 先驗算四格表，再算 Accuracy 與 Precision"
+    "t": 145.32,
+    "end": 231.38,
+    "title": "Step 3 · (a) The lazy-model counter-example"
    },
    {
-    "t": 207.51,
-    "end": 280.98,
-    "title": "(b) 算 Recall 與兩種方法算 F1（不跳步通分！）"
+    "t": 231.38,
+    "end": 322.18,
+    "title": "Step 4 · (b) Check the table, then A and P"
    },
    {
-    "t": 280.98,
-    "end": 353.93,
-    "title": "(c) 如何各造一個「鑽漏洞」模型破解 P 與 R？"
+    "t": 322.18,
+    "end": 411.5,
+    "title": "Step 5 · (b) Recall and F1 — no skipped steps"
    },
    {
-    "t": 353.93,
-    "end": 432.29,
-    "title": "(c) 為什麼 F1 能防作弊？盜刷中 FP 與 FN 誰代價大？"
+    "t": 411.5,
+    "end": 473.26,
+    "title": "Step 6 · (b) Verify F1 a second way"
+   },
+   {
+    "t": 473.26,
+    "end": 549.22,
+    "title": "Step 7 · (c) Two loophole models"
+   },
+   {
+    "t": 549.22,
+    "end": 631.96,
+    "title": "Step 8 · (c) Why F1 blocks both, and FP vs FN"
    }
   ]
  },
  "P2_A星搜尋與CSP": {
   "title": "A* 圖搜尋與 CSP 弧一致性",
   "pts": "PROBLEM 2 · 6 步　•　12 分 · Easy–Med",
-  "dur": "7 分 23 秒",
-  "mp4": "影片/P2_A星搜尋與CSP/IAIO2027_P2_A星搜尋與CSP_202612041844.mp4",
-  "vtt": "影片/P2_A星搜尋與CSP/IAIO2027_P2_A星搜尋與CSP_202612041844.vtt",
+  "dur": "16 分 57 秒",
+  "mp4": "影片/P2_A星搜尋與CSP/P2_A星搜尋與CSP_202612052101.mp4",
+  "vtt": "影片/P2_A星搜尋與CSP/P2_A星搜尋與CSP_202612052101.vtt",
   "chapters": [
    {
     "t": 3.2,
-    "end": 59.79,
-    "title": "讀題：看懂有向加權圖與啟發值 h(n)"
+    "end": 69.33,
+    "title": "Step 1 · Read the data"
    },
    {
-    "t": 59.79,
-    "end": 140.56,
-    "title": "(a) 倒推真實最短路 h*，逐邊驗證一致性"
+    "t": 69.33,
+    "end": 180.31,
+    "title": "Step 2 · What do the two words mean?"
    },
    {
-    "t": 140.56,
-    "end": 224.89,
-    "title": "(b) A* 追蹤 Step 1–3（關鍵：更新 D！）"
+    "t": 180.31,
+    "end": 287.97,
+    "title": "Step 3 · (a) Compute h* backwards"
    },
    {
-    "t": 224.89,
-    "end": 288.82,
-    "title": "(b) A* 追蹤 Step 4–6（G 入隊千萬別停！）"
+    "t": 287.97,
+    "end": 406.79,
+    "title": "Step 4 · (a) Check all 7 edges"
    },
    {
-    "t": 288.82,
-    "end": 364.57,
-    "title": "(c) CSP 讀約束，先用 X1 < X2 剪掉兩個值"
+    "t": 406.79,
+    "end": 501.01,
+    "title": "Step 5 · (b) What A* actually stores"
    },
    {
-    "t": 364.57,
-    "end": 443.18,
-    "title": "(c) AC-3 連鎖反應刪掉 X3=1，列出完整解"
+    "t": 501.01,
+    "end": 624.67,
+    "title": "Step 6 · (b) Trace 1-3: D gets updated"
+   },
+   {
+    "t": 624.67,
+    "end": 745.12,
+    "title": "Step 7 · (b) Trace 4-6: goal POPPED, not pushed"
+   },
+   {
+    "t": 745.12,
+    "end": 871.4,
+    "title": "Step 8 · (c) Arc consistency: find a partner"
+   },
+   {
+    "t": 871.4,
+    "end": 1017.04,
+    "title": "Step 9 · (c) The cascade, then list solutions"
    }
   ]
  },
@@ -212,34 +237,44 @@ window.PLAYER_DATA = {
  "P4_Transformer參數量": {
   "title": "Transformer 參數量 2 次方速算",
   "pts": "PROBLEM 4 · 5 步　•　10 分 · 送分必拿",
-  "dur": "5 分 29 秒",
-  "mp4": "影片/P4_Transformer參數量/IAIO2027_P4_Transformer參數量_202612041914.mp4",
-  "vtt": "影片/P4_Transformer參數量/IAIO2027_P4_Transformer參數量_202612041914.vtt",
+  "dur": "8 分 34 秒",
+  "mp4": "影片/P4_Transformer參數量/P4_Transformer參數量_202612052111.mp4",
+  "vtt": "影片/P4_Transformer參數量/P4_Transformer參數量_202612052111.vtt",
   "chapters": [
    {
     "t": 3.2,
-    "end": 72.42,
-    "title": "讀題必勝技巧：全部換成 2 的次方！"
+    "end": 57.23,
+    "title": "Step 1 · Read the data"
    },
    {
-    "t": 72.42,
-    "end": 122.41,
-    "title": "(a) Token Embedding 矩陣：V × d"
+    "t": 57.23,
+    "end": 139.04,
+    "title": "Step 2 · Warm-up: powers of 2"
    },
    {
-    "t": 122.41,
-    "end": 195.4,
-    "title": "(b) 單層 MHA 多頭注意力：別漏了 W_O！"
+    "t": 139.04,
+    "end": 211.65,
+    "title": "Step 3 · (a) Token Embedding"
    },
    {
-    "t": 195.4,
-    "end": 260.96,
-    "title": "(c) 單層 FFN 前饋網路：兩次線性變換"
+    "t": 211.65,
+    "end": 282.93,
+    "title": "Step 4 · (b) Why 8 heads collapse to d²"
    },
    {
-    "t": 260.96,
-    "end": 329.01,
-    "title": "(d) 全模型總參數量：用「幾個 2^20」秒殺！"
+    "t": 282.93,
+    "end": 355.24,
+    "title": "Step 5 · (b) The W_O trap → 4d²"
+   },
+   {
+    "t": 355.24,
+    "end": 428.45,
+    "title": "Step 6 · (c) Feed-Forward Network"
+   },
+   {
+    "t": 428.45,
+    "end": 513.96,
+    "title": "Step 7 · (d) Whole model & check"
    }
   ]
  },
